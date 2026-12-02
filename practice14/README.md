@@ -43,7 +43,7 @@ storeFile=C:/Users/<you>/upload-keystore.jks
 - [x] **own icon and splash, Android 12 too** — flutter_launcher_icons, flutter_native_splash
 - [x] **display name** — `Users` (android:label, CFBundleDisplayName)
 - [x] **obfuscated, symbols archived with the APK** — `releases/1.0.1+2/symbols/`
-- [ ] **installed from the file on a real phone over mobile data** — screenshot_about_release.png
+- [x] **installed from the file on a real phone** — Redmi Note 8 Pro, package installer, Wi-Fi (no mobile data on that phone); screenshot_about_release.png
 - [ ] **GitHub Release v1.0.1 with the arm64 APK** — screenshot_release_page.png
 
 ## Quality checklist

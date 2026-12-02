@@ -155,3 +155,7 @@ flutter symbolize -i crash.txt -d releases/1.0.1+2/symbols/app.android-arm64.sym
 The .aab can't be installed: `adb install app-release.aab` ->
 `filename doesn't end .apk or .apex`. It's for the store, which builds APKs per
 device from it.
+
+## On a real phone
+
+Redmi Note 8 Pro. The arm64 APK was copied to Download and installed by tapping the file (installer: `com.google.android.packageinstaller`, versionCode=2, versionName=1.0.1). Over Wi-Fi: that phone has no mobile data. The host is public, so the network type doesn't change anything — nothing points at the laptop. Signed in, list loaded; airplane mode + reopen: the saved list with the strip; Take photo -> Deny: the SnackBar; rotation fine; About: `Version 1.0.1 (2) · release · prod · jsonplaceholder.typicode.com` (screenshot_about_release.png).
