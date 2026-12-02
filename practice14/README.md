@@ -29,23 +29,32 @@ keyAlias=upload
 storeFile=C:/Users/<you>/upload-keystore.jks
 ```
 
-## Pre-release checklist
+## Pre-release checklist (lecture 14, slide 25)
 
-- [x] **applicationId** is mine and final — `kz.zhangirxan.users` (build.gradle.kts)
-- [x] **version bumped** — pubspec `1.0.1+2`, About shows `1.0.1 (2)`
-- [x] **versionCode / versionName from pubspec** — `flutter.versionCode`, `flutter.versionName`
-- [x] **signed with my upload key** — apksigner: `CN=Zhangirkhan Askarbek, O=KBTU`
-- [x] **key never committed** — `git log --all --diff-filter=A --name-only | grep -e jks -e key.properties` → nothing
-- [ ] **key backed up off this laptop** — see NOTES.md, Level 2
-- [x] **prod environment baked in** — About: `release · prod · jsonplaceholder.typicode.com`
-- [x] **no debug tools in release** — Developer host tile absent in the release build (`kDebugMode`)
-- [x] **INTERNET in the main manifest** — AndroidManifest.xml; without it release = Offline forever
-- [x] **own icon and splash, Android 12 too** — flutter_launcher_icons, flutter_native_splash
-- [x] **display name** — `Users` (android:label, CFBundleDisplayName)
-- [x] **obfuscated, symbols archived with the APK** — `releases/1.0.1+2/symbols/`
-- [x] **installed from the file on a real phone** — Redmi Note 8 Pro, package installer, Wi-Fi (no mobile data on that phone); screenshot_about_release.png
-- [ ] **GitHub Release v1.0.1 with the arm64 APK** — screenshot_release_page.png
+Identity and version
+- [x] applicationId final, reverse-domain — `kz.zhangirxan.users`
+- [x] version name bumped, +N bumped — `1.0.1+2`, About: `1.0.1 (2)`
+- [x] app name and icon are mine — "Users", own adaptive icon (flutter_launcher_icons)
+- [x] splash for Android 12+ — flutter_native_splash, `android12.png`, checked on API 37
 
+Code and config
+- [x] analyze 0, format clean, tests green — see Quality checklist below (15 tests)
+- [x] no print(), logs gated by kDebugMode — `avoid_print`; `log(name: 'api')` only `if (kDebugMode)`
+- [x] no secrets in code or repo, env file gitignored — `*.jks`, `key.properties`, `env/*.local.json` ignored; history check prints nothing
+- [x] only the permissions I use, iOS usage strings — INTERNET, CAMERA; `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`
+- [x] https only, timeout on every request — `Uri.https`, `.timeout(10 s)` in ApiClient
+
+Build and test
+- [x] release build with the production define — `--dart-define-from-file=env/prod.json`
+- [x] --obfuscate + --split-debug-info, symbols archived — `releases/1.0.1+2/symbols/`
+- [x] installed from the APK on a real phone — Redmi Note 8 Pro, from the file (package installer); Wi-Fi, the phone has no mobile data
+- [x] first launch, offline launch, denied permission, rotate — done on that phone (NOTES.md)
+- [x] About shows the right version and host — `screenshot_about_release.png`: `1.0.1 (2) · release · prod · jsonplaceholder.typicode.com`
+
+Outside the fourteen boxes
+- [x] signed with my upload key — apksigner: `CN=Zhangirkhan Askarbek, O=KBTU`
+- [ ] key backed up off this laptop — NOTES.md, Level 2
+- [ ] GitHub Release v1.0.1 with the arm64 APK — screenshot_release_page.png
 ## Quality checklist
 
 ```
