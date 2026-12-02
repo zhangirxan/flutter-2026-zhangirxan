@@ -1,27 +1,59 @@
-# Practice 13 — Where Things Go
+# Users — Practice 14: Ship It
 
-То же приложение пользователей из практик 11–12, на экране ничего нового. Изменилось устройство кода:
-- feature-first: `lib/core/` и `lib/features/<name>/`, `test/` повторяет `lib/`, один класс на файл;
-- `UserRepository` — интерфейс, есть `HttpUserRepository` и `FakeUserRepository`, всё собирается только в `main.dart`;
-- 15 тестов: fromJson, UsersModel на фейке, маппинг статусов через MockClient, виджет-тест экрана без сети;
-- `tool/check_layers.sh` проверяет, что http и material не попали не в тот слой.
+Приложение пользователей из практик 11–13, теперь как настоящий релиз: свой `applicationId` (`kz.zhangirxan.users`), подпись своим ключом, иконка, сплэш, окружения через `--dart-define`, экран About и подписанный release APK.
 
-Ход рефакторинга виден в `git log`, замеры и разобранный стектрейс — в `NOTES.md`.
+Подробности и замеры — в `NOTES.md`.
 
-## Запуск
-Android Studio → File → Open → `users_app` → Run. Тесты: `flutter test`.
+## Run it
 
-Демо без сети: в `main.dart` закомментировать строку с `HttpUserRepository` и раскомментировать `FakeUserRepository` (плюс импорт `features/users/fake_user_repository.dart`).
+```
+flutter run                                          # defaults: local, public host
+flutter run --dart-define=USE_FAKES=true             # no network, two fake users
+flutter run --dart-define-from-file=env/local.json   # local environment
+flutter build apk --release --dart-define-from-file=env/prod.json
+```
+
+Release для телефона:
+
+```
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols \
+  --dart-define-from-file=env/prod.json --android-project-arg=force-version-code-ignoring-abi=true
+```
+
+Для подписи нужен `android/key.properties` (в `.gitignore`):
+
+```
+storePassword=…
+keyPassword=…
+keyAlias=upload
+storeFile=C:/Users/<you>/upload-keystore.jks
+```
+
+## Pre-release checklist
+
+- [x] **applicationId** is mine and final — `kz.zhangirxan.users` (build.gradle.kts)
+- [x] **version bumped** — pubspec `1.0.1+2`, About shows `1.0.1 (2)`
+- [x] **versionCode / versionName from pubspec** — `flutter.versionCode`, `flutter.versionName`
+- [x] **signed with my upload key** — apksigner: `CN=Zhangirkhan Askarbek, O=KBTU`
+- [x] **key never committed** — `git log --all --diff-filter=A --name-only | grep -e jks -e key.properties` → nothing
+- [ ] **key backed up off this laptop** — see NOTES.md, Level 2
+- [x] **prod environment baked in** — About: `release · prod · jsonplaceholder.typicode.com`
+- [x] **no debug tools in release** — Developer host tile absent in the release build (`kDebugMode`)
+- [x] **INTERNET in the main manifest** — AndroidManifest.xml; without it release = Offline forever
+- [x] **own icon and splash, Android 12 too** — flutter_launcher_icons, flutter_native_splash
+- [x] **display name** — `Users` (android:label, CFBundleDisplayName)
+- [x] **obfuscated, symbols archived with the APK** — `releases/1.0.1+2/symbols/`
+- [ ] **installed from the file on a real phone over mobile data** — screenshot_about_release.png
+- [ ] **GitHub Release v1.0.1 with the arm64 APK** — screenshot_release_page.png
 
 ## Quality checklist
 
 ```
 $ flutter analyze
-Analyzing users_app...
-No issues found! (ran in 5.2s)
+No issues found!
 
 $ dart format .
-Formatted 40 files (0 changed) in 0.11 seconds.
+(no changes)
 
 $ flutter test
 00:01 +15: All tests passed!
