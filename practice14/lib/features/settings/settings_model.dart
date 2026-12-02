@@ -9,6 +9,7 @@ class SettingsModel extends ChangeNotifier {
     required this._dark,
     this._city,
     this._avatarPath,
+    this._devHost,
   });
 
   final SharedPreferencesAsync _prefs;
@@ -16,10 +17,22 @@ class SettingsModel extends ChangeNotifier {
   bool _dark;
   String? _city;
   String? _avatarPath;
+  String? _devHost; // debug only, see DevHostTile
 
   bool get dark => _dark;
   String? get city => _city;
   String? get avatarPath => _avatarPath;
+  String? get devHost => _devHost;
+
+  Future<void> setDevHost(String? host) async {
+    _devHost = host;
+    notifyListeners();
+    if (host == null) {
+      await _prefs.remove('devApiHost');
+    } else {
+      await _prefs.setString('devApiHost', host);
+    }
+  }
 
   // screen first, disk after: the switch must not wait for the write
   Future<void> setDark(bool v) async {

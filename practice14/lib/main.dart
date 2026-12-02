@@ -1,9 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'core/api/api_client.dart';
+import 'core/env.dart';
+import 'features/users/fake_user_repository.dart';
 import 'features/settings/settings_model.dart';
 import 'core/storage/secure_store.dart';
 import 'features/auth/auth_model.dart';
@@ -20,21 +23,30 @@ Future<void> main() async {
   final city = await prefs.getString('cityFilter'); // String?
   final avatar = await prefs.getString('avatarPath');
 
+  // the developer host switch only exists in debug builds
+  final devHost = kDebugMode ? await prefs.getString('devApiHost') : null;
+
   const store = SecureStore();
   final token = await store.readToken();
 
-  // composition root: the only place that picks the real classes
-  final api = ApiClient(store);
-  final UserRepository repo = HttpUserRepository(api, const UsersCache());
-  // demo mode, no network (import features/users/fake_user_repository.dart):
-  // final UserRepository repo = FakeUserRepository();
+  // composition root: the only place that picks the real classes.
+  // USE_FAKES is a const, so a release build without it has no fake code path
+  final api = ApiClient(store, host: devHost ?? Env.host);
+  final UserRepository repo = Env.useFakes
+      ? FakeUserRepository()
+      : HttpUserRepository(api, const UsersCache());
 
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(
-          create: (_) =>
-              SettingsModel(prefs, dark: dark, city: city, avatarPath: avatar),
+          create: (_) => SettingsModel(
+            prefs,
+            dark: dark,
+            city: city,
+            avatarPath: avatar,
+            devHost: devHost,
+          ),
         ),
         ChangeNotifierProvider(create: (_) => AuthModel(store, token: token)),
         ChangeNotifierProvider(create: (_) => UsersModel(repo)..load()),

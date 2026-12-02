@@ -1,8 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../about/about_screen.dart';
 import '../auth/auth_model.dart';
 import '../users/users_model.dart';
+import 'dev_host_tile.dart';
 import 'settings_model.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -42,6 +45,15 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const Divider(),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: const Text('About'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
+            ),
+          ),
+          // never in a release build: a tester's tool, not a user's
+          if (kDebugMode) const DevHostTile(),
           ListTile(
             leading: const Icon(Icons.logout),
             title: const Text('Sign out'),
