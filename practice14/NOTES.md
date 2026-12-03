@@ -39,7 +39,7 @@ in a commit **before** the key existed (c09382e).
 
 Key: `keytool -genkey -v -keystore %USERPROFILE%\upload-keystore.jks -keyalg RSA
 -keysize 2048 -validity 10000 -alias upload`, outside the project folder.
-Backup: TODO — where the copy of upload-keystore.jks lives off this laptop.
+Backup: a copy of upload-keystore.jks is in my university OneDrive (folder Keys/), synced to the cloud, so it survives this laptop. Checked: same SHA-256 as the original.
 The password is not written anywhere in the repo.
 
 build.gradle.kts loads `android/key.properties` into `keystoreProperties`,

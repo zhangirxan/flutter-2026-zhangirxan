@@ -53,7 +53,7 @@ Build and test
 
 Outside the fourteen boxes
 - [x] signed with my upload key — apksigner: `CN=Zhangirkhan Askarbek, O=KBTU`
-- [ ] key backed up off this laptop — NOTES.md, Level 2
+- [x] key backed up off this laptop — OneDrive/Keys (NOTES.md, Level 2)
 - [ ] GitHub Release v1.0.1 with the arm64 APK — screenshot_release_page.png
 ## Quality checklist
 
