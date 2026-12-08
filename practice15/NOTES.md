@@ -31,8 +31,8 @@ Still to do in person:
 
 ## Level 2 — CV
 
-`docs/cv.md`, Travel planner as the first project. The brackets (email, LinkedIn,
-degree, year, English level) are mine to fill; then export to `docs/cv.pdf`.
+`docs/cv.pdf` (source `docs/cv.md`): one page, Travel planner as the first project with
+the link, skills split into Keep and Learning.
 
 - Person who hires developers — "what would you ask me first?": **TODO (me)**
 - Person who doesn't — same question: **TODO (me)**

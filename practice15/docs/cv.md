@@ -1,9 +1,9 @@
 # Zhangirkhan Askarbek
 
-Almaty, Kazakhstan · [email] · github.com/zhangirxan · [LinkedIn]
+Almaty, Kazakhstan · zhangirka.a@gmail.com · github.com/zhangirxan · linkedin.com/in/zhangirkhan-askarbek-b5479b3a5
 
 ## Education
-**Kazakh-British Technical University (KBTU)**, Almaty — [degree, programme], [year of graduation]
+**Kazakh-British Technical University (KBTU)**, Almaty — BSc Software Engineering, expected 2027
 
 ## Projects
 
@@ -28,4 +28,4 @@ flutter_secure_storage, path_provider file cache, unit and widget tests
 **Learning**: iOS release, CI pipelines.
 
 ## Languages
-Kazakh, Russian, English ([level])
+Kazakh, Russian, English (B2)
