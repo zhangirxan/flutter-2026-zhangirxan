@@ -1,26 +1,38 @@
 # Practice 15 notes
 
-Lab 2 isn't done yet (deadline next week, solo), so for now everything here points
-at the Users app (practices 11–14, release v1.0.1). When Lab 2 is defended the
-README, the release and the CV switch to its repository.
+Lab 2 is **Travel planner** — github.com/zhangirxan/travel-planner (solo, also my
+final project). README, release and CV point at it.
 
 Parts marked **TODO (me)** can only be done by me in person.
 
 ## Level 1 — ninety seconds on GitHub
 
-- Profile: real name, photo, one line "Flutter developer · KBTU · 2026" — **TODO (me)**
-- Pinned: the Lab 2 repository (after the defence) + flutter-2026-zhangirxan — **TODO (me)**
-- Contribution graph, what a reviewer would conclude: **TODO (me)**
-- My profile in a private window, 90 seconds — what I saw / didn't see: **TODO (me)**
-- A classmate's profile, 90 seconds, three sentences of what I'd ask first: **TODO (me)**
+Lab 2 repository, already done:
+- name says what it is: `travel-planner`, not `lab2_final_v3`;
+- README in the starter's order: what it is, screenshots (list and offline + detail
+  and trips), run lines including `USE_FAKES=true`, architecture in five lines, the
+  test count (51), the team table, a Decisions link;
+- `features/`, `core/`, `test/` at the top; no build/, no key.properties, no .jks in
+  history (`git log --all --diff-filter=A --name-only | grep -e jks -e key.properties`
+  prints nothing);
+- `git log --oneline` reads like a plan (skeleton → destinations → trips → auth →
+  screens → tests → release setup → docs → v1.1.0);
+- tags v1.0.0 and v1.1.0 pushed.
 
-Already true about the course repository: one folder per practice, commits spread
-over the semester (practice 2 in September to practice 14 in December), no keystore
-or key.properties in history (`git log --all --diff-filter=A --name-only | grep -e jks -e key.properties` prints nothing).
+Still to do in person:
+- the GitHub Releases themselves, with the arm64 APK attached — **TODO (me)**
+- repository description and three topics (flutter, dart, provider) in the repo
+  settings — **TODO (me)**
+- profile: real name, photo, one line "Flutter developer · KBTU · 2026"; pin
+  travel-planner and flutter-2026-zhangirxan — **TODO (me)**
+- contribution graph, what a reviewer would conclude: **TODO (me)**
+- my profile in a private window, 90 seconds — what I saw / didn't see: **TODO (me)**
+- a classmate's profile, 90 seconds, three sentences of what I'd ask first: **TODO (me)**
 
 ## Level 2 — CV
 
-Draft in `docs/cv.md` → export to `docs/cv.pdf` when the Lab 2 link exists.
+`docs/cv.md`, Travel planner as the first project. The brackets (email, LinkedIn,
+degree, year, English level) are mine to fill; then export to `docs/cv.pdf`.
 
 - Person who hires developers — "what would you ask me first?": **TODO (me)**
 - Person who doesn't — same question: **TODO (me)**
@@ -67,4 +79,6 @@ Difference between the two tries of warm-up 2, in minutes: **TODO (me)**
 
 ## Level 5 — stories
 
-In `INTERVIEW.md`. Told to the group, timed: **TODO (me)**
+In `INTERVIEW.md`: a bug (the build number 4002), a design decision (the
+repository takes an http.Client), one thing I'd do differently in Lab 2 (proposal
+first, curl every API first). Told to the group, timed: **TODO (me)**

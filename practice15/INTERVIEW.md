@@ -3,7 +3,8 @@
 The lecture 15 slides weren't available, so this is my own bank of twenty junior
 questions built from the course topics (weeks 3–14). Questions 10 and 14 are the
 two named in the practice brief. Every answer: definition · where it is in my code ·
-one level deeper. Code references are to the Users app (practice14/).
+one level deeper. Code references are to the Users app (practice14/); the same
+patterns are in Lab 2 — github.com/zhangirxan/travel-planner.
 
 ★ = took more than 40 seconds or started with "it depends" — rehearse again.
 
@@ -167,9 +168,15 @@ the 404/500/SocketException tests in `user_repository_test.dart` exist only
 because I can pass a MockClient. Same idea one level up — UsersModel takes the
 repository, so `FakeUserRepository(fail: true)` tests the error state in one line.
 
-### One thing I would do differently
-I built the screens against the real API first and wrote the fake repository late,
-in Practice 13. Some screens grew around the API's quirks (strings for
-coordinates, the `{}` on 404). Next time I'd write the fake first, build every
-screen against it, and plug the real API in last — I'd have had a demo with Wi-Fi
-off from day one.
+### One thing I would do differently (Lab 2)
+I started Lab 2 late and wrote PROPOSAL.md after the code instead of getting it
+approved first — and I picked the catalogue API from the brief's list without
+calling it. REST Countries turned out to have moved to v5 with an API key, so I
+switched to Open-Meteo in the middle of the work. Next time: on day one, one `curl`
+to every API I plan to use, then the proposal, approved, then the fakes. In Lab 2 the
+fakes did come first (`FakeDestinationRepository`, `FakeTripRepository`), and that
+part I'd keep — the whole app ran with `USE_FAKES=true` before the real API was wired.
+
+(From the practices: in the Users app I wrote the fake repository late, in Practice
+13, and some screens had grown around the API's quirks — strings for coordinates,
+`{}` on a 404.)
